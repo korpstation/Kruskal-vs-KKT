@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Visualisation MST - Karger-Klein-Tarjan vs Kruskal</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Visualisation d'Algorithmes MST</h1>
+            <p class="subtitle">Arbre Couvrant de Poids Minimal en Temps Linéaire</p>
+        </header>
+
+        <div class="algorithm-selector">
+            <button id="btn-kruskal" class="algo-btn active">Kruskal (Déterministe)</button>
+            <button id="btn-kkt" class="algo-btn">Karger-Klein-Tarjan (Probabiliste)</button>
+            <button id="btn-compare" class="algo-btn compare-btn">Comparer les deux</button>
+        </div>
+
+        <div class="controls">
+            <div class="control-group">
+                <label for="num-vertices">Nombre de sommets:</label>
+                <input type="range" id="num-vertices" min="4" max="12" value="6">
+                <span id="vertex-count">6</span>
+            </div>
+            <div class="control-group">
+                <label for="edge-density">Densité des arêtes:</label>
+                <input type="range" id="edge-density" min="30" max="90" value="50">
+                <span id="density-value">50%</span>
+            </div>
+            <button id="btn-generate" class="action-btn">Générer un nouveau graphe</button>
+            <button id="btn-reset" class="action-btn">Réinitialiser</button>
+        </div>
+
+        <div id="visualization-area">
+            <div class="canvas-container">
+                <h3 id="canvas-title">Graphe Initial</h3>
+                <canvas id="graph-canvas"></canvas>
+            </div>
+            
+            <div class="info-panel">
+                <div class="step-info">
+                    <h3>Étape actuelle</h3>
+                    <div id="step-counter">0 / 0</div>
+                    <div id="step-description">Cliquez sur "Démarrer" pour commencer la visualisation</div>
+                </div>
+                
+                <div class="stats">
+                    <h3>Statistiques</h3>
+                    <div class="stat-item">
+                        <span class="stat-label">Poids total MST:</span>
+                        <span id="mst-weight">-</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Arêtes dans MST:</span>
+                        <span id="mst-edges">-</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Temps d'exécution:</span>
+                        <span id="exec-time">-</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Complexité:</span>
+                        <span id="complexity">-</span>
+                    </div>
+                </div>
+
+                <div class="data-structures" id="data-structures">
+                    <h3>Structures de données</h3>
+                    <div id="ds-content"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="navigation">
+            <button id="btn-start" class="nav-btn">Démarrer</button>
+            <button id="btn-prev" class="nav-btn" disabled>← Précédent</button>
+            <button id="btn-next" class="nav-btn" disabled>Suivant →</button>
+            <button id="btn-auto" class="nav-btn">Auto Play</button>
+            <div class="speed-control">
+                <label for="animation-speed">Vitesse:</label>
+                <input type="range" id="animation-speed" min="300" max="2000" value="1000" step="100">
+            </div>
+        </div>
+
+        <div id="comparison-panel" class="comparison-panel hidden">
+            <h3>Comparaison des Algorithmes</h3>
+            <div class="comparison-grid">
+                <div class="comparison-column">
+                    <h4>Kruskal</h4>
+                    <canvas id="compare-kruskal"></canvas>
+                    <div class="comparison-stats" id="kruskal-stats"></div>
+                </div>
+                <div class="comparison-column">
+                    <h4>Karger-Klein-Tarjan</h4>
+                    <canvas id="compare-kkt"></canvas>
+                    <div class="comparison-stats" id="kkt-stats"></div>
+                </div>
+            </div>
+            <div class="comparison-summary" id="comparison-summary"></div>
+        </div>
+
+        <div class="legend">
+            <h3>Légende</h3>
+            <div class="legend-items">
+                <div class="legend-item">
+                    <span class="legend-color" style="background: #2c3e50;"></span>
+                    <span>Arête non traitée</span>
+                </div>
+                <div class="legend-item">
+                    <span class="legend-color" style="background: #3498db;"></span>
+                    <span>Arête en cours d'examen</span>
+                </div>
+                <div class="legend-item">
+                    <span class="legend-color" style="background: #27ae60;"></span>
+                    <span>Arête dans MST</span>
+                </div>
+                <div class="legend-item">
+                    <span class="legend-color" style="background: #95a5a6;"></span>
+                    <span>Arête rejetée</span>
+                </div>
+                <div class="legend-item">
+                    <span class="legend-color" style="background: #e74c3c;"></span>
+                    <span>Arête créant un cycle</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="graph.js"></script>
+    <script src="kruskal.js"></script>
+    <script src="kkt.js"></script>
+    <script src="visualizer.js"></script>
+    <script src="main.js"></script>
+</body>
+</html>
